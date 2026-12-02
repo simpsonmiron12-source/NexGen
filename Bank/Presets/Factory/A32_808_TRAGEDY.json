@@ -1,0 +1,24 @@
+{
+ "name": "808 TRAGEDY",
+ "bank": "A",
+ "slot": "32",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_Tragedy_C2"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "playMode": "Legato",
+  "glide": 60,
+  "aRelease": 120,
+  "drive": 0.35,
+  "mMode": "Off",
+  "reverbMix": 0.0,
+  "velSens": 0.2,
+  "master": 3.0
+ }
+}

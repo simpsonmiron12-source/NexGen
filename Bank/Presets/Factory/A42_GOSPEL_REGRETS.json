@@ -1,0 +1,20 @@
+{
+ "name": "GOSPEL REGRETS",
+ "bank": "A",
+ "slot": "42",
+ "category": "Organs",
+ "layers": [
+  {
+   "sound": "ORGAN_Regrets_C3"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mMode": "ROM",
+  "mAmount": 0.5,
+  "chorusMix": 0.3,
+  "reverbMix": 0.25
+ }
+}

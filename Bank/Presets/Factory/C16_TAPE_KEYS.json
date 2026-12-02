@@ -1,0 +1,26 @@
+{
+ "name": "TAPE KEYS",
+ "bank": "C",
+ "slot": "16",
+ "category": "Keys",
+ "layers": [
+  {
+   "sound": "KEYS_Felt_C4",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "wobble": 0.6,
+  "vinyl": 0.45,
+  "crush": 0.15,
+  "fCutoff": 6000,
+  "reverbMix": 0.3,
+  "mMode": "Dust",
+  "mAmount": 0.6,
+  "aRelease": 800,
+  "master": -5
+ }
+}

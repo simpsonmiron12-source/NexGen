@@ -1,0 +1,25 @@
+{
+ "name": "SUPER UNISON PAD",
+ "bank": "C",
+ "slot": "31",
+ "category": "Pads",
+ "layers": [
+  {
+   "sound": "PAD_Esther_C5",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "uniVoices": 7,
+  "uniDetune": 22,
+  "uniSpread": 1.0,
+  "aAttack": 350,
+  "aRelease": 2000,
+  "reverbMix": 0.35,
+  "width": 1.3,
+  "master": -6
+ }
+}

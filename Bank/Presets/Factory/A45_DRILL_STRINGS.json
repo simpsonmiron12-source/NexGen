@@ -1,0 +1,21 @@
+{
+ "name": "DRILL STRINGS",
+ "bank": "A",
+ "slot": "45",
+ "category": "Strings",
+ "layers": [
+  {
+   "sound": "STR_Waspy_C4"
+  },
+  {
+   "sound": "STR_SnappedViolaHearts_C5"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.35,
+  "mMode": "Cold",
+  "mAmount": 0.7,
+  "reverbMix": 0.25
+ }
+}

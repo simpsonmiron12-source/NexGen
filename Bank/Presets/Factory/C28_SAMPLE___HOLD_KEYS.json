@@ -1,0 +1,28 @@
+{
+ "name": "SAMPLE + HOLD KEYS",
+ "bank": "C",
+ "slot": "28",
+ "category": "Keys",
+ "layers": [
+  {
+   "sound": "KEYS_Lofi_C4",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mod1Src": "LFO 1",
+  "mod1Dst": "Cutoff",
+  "mod1Amt": 0.55,
+  "lfo1Shape": "S&H",
+  "lfo1Sync": true,
+  "lfo1Div": "1/16",
+  "fCutoff": 2500,
+  "fReso": 0.4,
+  "vinyl": 0.3,
+  "aRelease": 500,
+  "master": -5
+ }
+}

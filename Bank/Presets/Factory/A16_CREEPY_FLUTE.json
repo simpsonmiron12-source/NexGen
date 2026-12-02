@@ -1,0 +1,21 @@
+{
+ "name": "CREEPY FLUTE",
+ "bank": "A",
+ "slot": "16",
+ "category": "Flutes",
+ "layers": [
+  {
+   "sound": "FLUTE_Creepy_C4"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mMode": "Cold",
+  "mAmount": 0.6,
+  "reverbMix": 0.3,
+  "delayMix": 0.2,
+  "delayTime": "1/4 D"
+ }
+}

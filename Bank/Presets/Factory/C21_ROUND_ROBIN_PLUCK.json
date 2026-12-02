@@ -1,0 +1,26 @@
+{
+ "name": "ROUND ROBIN PLUCK",
+ "bank": "C",
+ "slot": "21",
+ "category": "Plucks",
+ "layers": [
+  {
+   "sound": "PLUCK_Spiff_C5",
+   "keytrack": true
+  },
+  {
+   "sound": "PLUCK_Vibra_C5"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "layerMode": "Alternate",
+  "mod1Src": "Random",
+  "mod1Dst": "Pan",
+  "mod1Amt": 0.5,
+  "delayMix": 0.25,
+  "delayTime": "1/8 D",
+  "aRelease": 400,
+  "bRelease": 400
+ }
+}

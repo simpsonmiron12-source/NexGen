@@ -1,0 +1,19 @@
+{
+ "name": "FLUTE RUN 7",
+ "bank": "B",
+ "slot": "17",
+ "category": "Flute Runs",
+ "layers": [
+  {
+   "sound": "FLRUN_Flute7"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mMode": "Cold",
+  "mAmount": 0.5,
+  "reverbMix": 0.25
+ }
+}

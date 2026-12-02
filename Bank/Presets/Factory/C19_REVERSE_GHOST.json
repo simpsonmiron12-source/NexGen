@@ -1,0 +1,25 @@
+{
+ "name": "REVERSE GHOST",
+ "bank": "C",
+ "slot": "19",
+ "category": "Pads",
+ "layers": [
+  {
+   "sound": "AMB_DeathNote_Fs3",
+   "keytrack": true
+  },
+  {
+   "sound": "BELL_Love_C4"
+  }
+ ],
+ "params": {
+  "aReverse": true,
+  "bOn": true,
+  "bLevel": 0.35,
+  "aAttack": 200,
+  "aRelease": 1600,
+  "reverbMix": 0.5,
+  "reverbSize": 0.8,
+  "darkness": 0.3
+ }
+}

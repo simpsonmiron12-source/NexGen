@@ -1,0 +1,24 @@
+{
+ "name": "UNISON 808 STACK",
+ "bank": "C",
+ "slot": "34",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_Rusted_C2",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "playMode": "Legato",
+  "glide": 140,
+  "uniVoices": 3,
+  "uniDetune": 9,
+  "uniSpread": 0.4,
+  "fDrive": 0.3,
+  "master": -4
+ }
+}

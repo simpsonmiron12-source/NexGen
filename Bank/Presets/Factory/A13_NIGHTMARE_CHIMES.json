@@ -1,0 +1,24 @@
+{
+ "name": "NIGHTMARE CHIMES",
+ "bank": "A",
+ "slot": "13",
+ "category": "Bells",
+ "layers": [
+  {
+   "sound": "BELL_Chimes_C6"
+  },
+  {
+   "sound": "AMB_Nightmares_C2"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.4,
+  "bTune": -12,
+  "bAttack": 1200,
+  "bRelease": 3000,
+  "darkness": 0.3,
+  "reverbMix": 0.45,
+  "reverbSize": 0.9
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "name": "CELLO OF DOOM",
+ "bank": "A",
+ "slot": "43",
+ "category": "Strings",
+ "layers": [
+  {
+   "sound": "STR_Cellowwww_C3"
+  },
+  {
+   "sound": "AMB_Nightmares_C2"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.35,
+  "bAttack": 1500,
+  "darkness": 0.4,
+  "reverbMix": 0.45,
+  "reverbSize": 0.8
+ }
+}

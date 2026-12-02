@@ -1,0 +1,22 @@
+{
+ "name": "HALLWAY CLARINET",
+ "bank": "A",
+ "slot": "48",
+ "category": "Winds",
+ "layers": [
+  {
+   "sound": "WIND_HallwayClarinet_C6"
+  },
+  {
+   "sound": "PAD_JustAJuno_C4"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.3,
+  "bAttack": 600,
+  "mMode": "Dust",
+  "mAmount": 0.3,
+  "reverbMix": 0.3
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "name": "TRIBE FLUTE",
+ "bank": "A",
+ "slot": "18",
+ "category": "Flutes",
+ "layers": [
+  {
+   "sound": "FLUTE_Tribe_C6"
+  },
+  {
+   "sound": "AMB_Tribe_G1"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.25,
+  "bAttack": 1500,
+  "mMode": "ROM",
+  "mAmount": 0.5,
+  "reverbMix": 0.3
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "name": "MOD ENV ZAP PLUCK",
+ "bank": "C",
+ "slot": "35",
+ "category": "Plucks",
+ "layers": [
+  {
+   "sound": "PLUCK_Critical_C4",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mod1Src": "Mod Env",
+  "mod1Dst": "Pitch",
+  "mod1Amt": 0.6,
+  "meAttack": 0,
+  "meDecay": 60,
+  "meSustain": 0,
+  "mod2Src": "Mod Env",
+  "mod2Dst": "Cutoff",
+  "mod2Amt": 0.5,
+  "fCutoff": 1500,
+  "delayMix": 0.25,
+  "delayTime": "1/8 D",
+  "master": -4
+ }
+}

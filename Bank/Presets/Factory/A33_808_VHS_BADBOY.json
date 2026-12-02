@@ -1,0 +1,24 @@
+{
+ "name": "808 VHS BADBOY",
+ "bank": "A",
+ "slot": "33",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_VhsBadboy_C2"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "playMode": "Mono",
+  "glide": 40,
+  "aRelease": 120,
+  "mMode": "Dust",
+  "mAmount": 0.35,
+  "reverbMix": 0.0,
+  "velSens": 0.2,
+  "master": 3.0
+ }
+}

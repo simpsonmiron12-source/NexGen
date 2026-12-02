@@ -1,0 +1,22 @@
+{
+ "name": "BASS GUITAR GRIME",
+ "bank": "A",
+ "slot": "36",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_BassGuitarF_Fs1"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "playMode": "Mono",
+  "aRelease": 100,
+  "mMode": "Dust",
+  "mAmount": 0.4,
+  "reverbMix": 0.0,
+  "master": 3.0
+ }
+}

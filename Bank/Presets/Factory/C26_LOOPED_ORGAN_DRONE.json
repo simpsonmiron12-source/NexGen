@@ -1,0 +1,26 @@
+{
+ "name": "LOOPED ORGAN DRONE",
+ "bank": "C",
+ "slot": "26",
+ "category": "Organs",
+ "layers": [
+  {
+   "sound": "ORGAN_Spirit_C3",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "aLoop": true,
+  "aAttack": 400,
+  "aRelease": 2000,
+  "mod1Src": "LFO 2",
+  "mod1Dst": "Volume",
+  "mod1Amt": 0.25,
+  "lfo2Rate": 0.3,
+  "chorusMix": 0.4,
+  "reverbMix": 0.35
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "name": "RANDOM ARP DARK",
+ "bank": "C",
+ "slot": "27",
+ "category": "Arps",
+ "layers": [
+  {
+   "sound": "PLUCK_BehindTheGlass_C4",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "arpOn": true,
+  "arpMode": "Random",
+  "arpRate": "1/16",
+  "arpOct": 3,
+  "arpGate": 0.3,
+  "chordType": "Dark (m b9)",
+  "fCutoff": 3500,
+  "mod1Src": "LFO 1",
+  "mod1Dst": "Cutoff",
+  "mod1Amt": 0.4,
+  "lfo1Sync": true,
+  "lfo1Div": "1/1",
+  "reverbMix": 0.35,
+  "delayMix": 0.3
+ }
+}

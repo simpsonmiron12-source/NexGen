@@ -1,0 +1,67 @@
+NexGen by OCR Audio - installing on a Mac
+==========================================
+
+NexGen runs natively on every Mac:
+  * Apple Silicon (M1, M2, M3, M4 ...)   - native, no Rosetta needed
+  * Intel Macs                           - macOS 10.13 High Sierra or newer
+One download covers both (it's a "universal" build).
+
+What you get
+------------
+  * NexGen.vst3       - VST3 plugin for Ableton Live, FL Studio, Cubase, Studio One, Reaper, Bitwig ...
+  * NexGen.component  - Audio Unit for Logic Pro and GarageBand
+  * NexGen.app        - the standalone app (no DAW needed)
+The sounds come separately, in one file:  NexGen-SoundBank-x.x.x.ngbank
+(the same file for Mac and Windows). You install it from inside NexGen - step 5 below.
+Make sure you have about 1 GB of free disk space for it.
+
+
+Installing
+----------
+1. Double-click  NexGen-x.x.x-macOS.pkg
+2. If macOS says it "can't be opened because it is from an unidentified developer":
+     - click OK / Done
+     - open  System Settings > Privacy & Security
+     - scroll down to the message about NexGen and click  "Open Anyway"
+     - (older macOS: right-click the .pkg > Open > Open)
+3. Click through the installer. "Customize" lets you pick VST3 / Audio Unit / App.
+4. Restart your DAW and let it rescan plugins.
+5. Install the sounds: open NexGen (the app, or the plugin in your DAW). With no sounds yet the
+   BANK panel opens by itself - otherwise click  BANK  at the right of the page bar.
+   Click  "Install bank file (.ngbank)..."  and pick  NexGen-SoundBank-x.x.x.ngbank
+   Wait for the progress bar - the sounds load straight away. Done for every format at once.
+   Your own one-shots:  BANK > "Add one-shots folder..."  (or drag a folder onto NexGen).
+
+The installer puts the plugins in the standard places for all users:
+     /Library/Audio/Plug-Ins/VST3/NexGen.vst3
+     /Library/Audio/Plug-Ins/Components/NexGen.component
+     /Applications/NexGen.app
+Step 5 puts the sounds in your user folder (shared by VST3, AU and the app):
+     ~/Library/Application Support/OCR Audio/NexGen/NexGen.ngbank
+
+
+Finding NexGen in your DAW
+--------------------------
+  * Logic Pro / GarageBand:  Instrument slot > AU Instruments > OCR Audio > NexGen
+  * Ableton Live:            Plug-ins > VST3 > OCR Audio > NexGen  (Preferences > Plug-ins: turn on "Use VST3 Plug-in System Folders")
+  * FL Studio:               Options > Manage plugins > Find plugins, then add NexGen from the plugin list
+  * Others:                  rescan VST3 plugins, look under "OCR Audio"
+
+
+Activating (release builds)
+---------------------------
+NexGen runs as a 30-day trial. To unlock it, click the license badge at the top right and enter
+your OCRA-XXXX-XXXX-XXXX key. One key unlocks every OCR Audio plugin on your computer - if you
+already activated CompMan, NexGen opens unlocked.
+
+
+Problems?
+---------
+  * Logic doesn't list NexGen:  quit Logic, open Terminal and run:  killall -9 AudioComponentRegistrar
+    then open Logic again (Plug-in Manager > "Reset & Rescan Selection" if needed).
+  * "NexGen is damaged and can't be opened":  open Terminal and run:
+        xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3/NexGen.vst3 /Library/Audio/Plug-Ins/Components/NexGen.component /Applications/NexGen.app
+  * NexGen opens but has no sounds ("NO SOUND BANK"): do step 5. If the bank file is refused, the
+    download didn't finish - download it again (check the size) and make sure the disk has room.
+  * New sound bank version: do step 5 again with the new file - it replaces the old one.
+  * Uninstall: delete the items listed above (and ~/Library/OCR Audio/NexGen for presets/settings).

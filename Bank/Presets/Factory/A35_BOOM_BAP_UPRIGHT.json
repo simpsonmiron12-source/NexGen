@@ -1,0 +1,22 @@
+{
+ "name": "BOOM BAP UPRIGHT",
+ "bank": "A",
+ "slot": "35",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_LowBassC_C2"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "aRelease": 150,
+  "mMode": "Dust",
+  "mAmount": 0.5,
+  "crate": 0.3,
+  "reverbMix": 0.0,
+  "master": 3.0
+ }
+}

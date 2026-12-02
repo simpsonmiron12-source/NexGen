@@ -1,0 +1,27 @@
+{
+ "name": "STEP SEQ KEYS",
+ "bank": "C",
+ "slot": "32",
+ "category": "Keys",
+ "layers": [
+  {
+   "sound": "KEYS_ElectricTape_C4",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mod1Src": "Step Seq",
+  "mod1Dst": "Cutoff",
+  "mod1Amt": 0.7,
+  "fCutoff": 900,
+  "fReso": 0.35,
+  "fType": "LP 24",
+  "seqRate": "1/16",
+  "seqSmooth": 0.25,
+  "delayMix": 0.2,
+  "master": -4
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "name": "FELT DREAMS",
+ "bank": "A",
+ "slot": "27",
+ "category": "Keys",
+ "layers": [
+  {
+   "sound": "KEYS_Felt_C4"
+  },
+  {
+   "sound": "PAD_Willow_C4"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.35,
+  "bAttack": 700,
+  "mMode": "ROM",
+  "mAmount": 0.4,
+  "reverbMix": 0.35
+ }
+}

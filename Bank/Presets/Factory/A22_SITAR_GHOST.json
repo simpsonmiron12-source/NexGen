@@ -1,0 +1,21 @@
+{
+ "name": "SITAR GHOST",
+ "bank": "A",
+ "slot": "22",
+ "category": "Guitars",
+ "layers": [
+  {
+   "sound": "GTR_Sitarizard_C4"
+  },
+  {
+   "sound": "AMB_Fallen_C3"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.3,
+  "bAttack": 800,
+  "darkness": 0.3,
+  "reverbMix": 0.35
+ }
+}

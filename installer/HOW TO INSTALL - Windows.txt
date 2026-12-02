@@ -1,0 +1,39 @@
+NexGen by OCR Audio - installing on Windows
+============================================
+
+Works on Windows 10 and 11 (64-bit). The installer has the plugin and app; the sounds come separately
+in one file, NexGen-SoundBank-x.x.x.ngbank (installed from inside NexGen - step 5).
+Make sure you have about 1 GB of free disk space.
+
+
+Installing
+----------
+1. Double-click  NexGen-x.x.x-Windows-Setup.exe
+2. If Windows shows "Windows protected your PC": click  "More info"  then  "Run anyway".
+3. Pick what to install (VST3 plugin and/or the standalone app) and click Install.
+4. Restart your DAW and rescan plugins.
+5. Install the sounds: open NexGen. With no sounds yet the BANK panel opens by itself - otherwise
+   click  BANK  at the right of the page bar > "Install bank file (.ngbank)..." > pick
+   NexGen-SoundBank-x.x.x.ngbank. The sounds load straight away, for the plugin and the app.
+   Your own one-shots:  BANK > "Add one-shots folder..."  (or drag a folder onto NexGen).
+
+It installs to:
+     C:\Program Files\Common Files\VST3\NexGen.vst3     (the plugin)
+     C:\Program Files\OCR Audio\NexGen\NexGen.exe       (the standalone app)
+     %APPDATA%\OCR Audio\NexGen\NexGen.ngbank       (the sounds, from step 5 - shared by both)
+
+NexGen opens but has no sounds ("NO SOUND BANK")? Do step 5. New bank version? Step 5 again.
+Uninstall: Settings > Apps > NexGen > Uninstall.
+
+
+Finding NexGen in your DAW
+--------------------------
+  * FL Studio:     Options > Manage plugins > Find plugins, then star NexGen
+  * Ableton Live:  Preferences > Plug-ins > turn on "Use VST3 Plug-in System Folders" > Rescan
+  * Others:        rescan VST3 plugins, look under "OCR Audio"
+
+
+Activating (release builds)
+---------------------------
+NexGen runs as a 30-day trial. Click the license badge at the top right and enter your
+OCRA-XXXX-XXXX-XXXX key. One key unlocks every OCR Audio plugin on your computer.

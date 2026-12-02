@@ -1,0 +1,26 @@
+{
+ "name": "STRUM GUITAR",
+ "bank": "C",
+ "slot": "13",
+ "category": "Guitars",
+ "layers": [
+  {
+   "sound": "GTR_Martin_C4",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "chordType": "Min 7",
+  "chordVoice": "Open",
+  "chordStrum": 45,
+  "aRelease": 900,
+  "reverbMix": 0.25,
+  "wobble": 0.25,
+  "mMode": "Dust",
+  "mAmount": 0.35,
+  "master": -7
+ }
+}

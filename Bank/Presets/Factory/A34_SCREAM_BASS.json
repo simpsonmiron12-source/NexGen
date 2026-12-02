@@ -1,0 +1,23 @@
+{
+ "name": "SCREAM BASS",
+ "bank": "A",
+ "slot": "34",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_Scream_C3"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "playMode": "Legato",
+  "glide": 50,
+  "aRelease": 100,
+  "drive": 0.5,
+  "mMode": "Off",
+  "reverbMix": 0.0,
+  "master": 3.0
+ }
+}

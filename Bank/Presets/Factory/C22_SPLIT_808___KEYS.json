@@ -1,0 +1,24 @@
+{
+ "name": "SPLIT 808 + KEYS",
+ "bank": "C",
+ "slot": "22",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_BakedSub_C2",
+   "keytrack": true
+  },
+  {
+   "sound": "KEYS_Heartless_C4"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "layerMode": "Key Split",
+  "splitKey": 54,
+  "aRelease": 300,
+  "bRelease": 700,
+  "reverbMix": 0.2,
+  "master": -1
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "name": "PARANOID ARP 154",
+ "bank": "B",
+ "slot": "16",
+ "category": "Arps",
+ "layers": [
+  {
+   "sound": "ARP_Paranoid"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mMode": "ROM",
+  "mAmount": 0.4,
+  "darkness": 0.2,
+  "velSens": 0.2
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "name": "MALLET MEMORY",
+ "bank": "B",
+ "slot": "11",
+ "category": "Mallets",
+ "layers": [
+  {
+   "sound": "MALLET_MemoryMan_C4"
+  },
+  {
+   "sound": "BELL_Soft_C4"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.35,
+  "mMode": "ROM",
+  "mAmount": 0.5,
+  "delayMix": 0.15,
+  "reverbMix": 0.25
+ }
+}

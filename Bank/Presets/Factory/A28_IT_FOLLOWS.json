@@ -1,0 +1,23 @@
+{
+ "name": "IT FOLLOWS",
+ "bank": "A",
+ "slot": "28",
+ "category": "Keys",
+ "layers": [
+  {
+   "sound": "KEYS_ItFollows_C4"
+  },
+  {
+   "sound": "AMB_Rigour_C3"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.35,
+  "bAttack": 1000,
+  "darkness": 0.5,
+  "slowdown": 0.0,
+  "reverbMix": 0.4,
+  "reverbSize": 0.85
+ }
+}

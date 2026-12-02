@@ -1,0 +1,22 @@
+{
+ "name": "BRASS FROM HELL",
+ "bank": "A",
+ "slot": "46",
+ "category": "Brass",
+ "layers": [
+  {
+   "sound": "BRASS_Loner_C4"
+  },
+  {
+   "sound": "BRASS_SleepyTape_C4"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.5,
+  "bTune": -12,
+  "darkness": 0.2,
+  "drive": 0.3,
+  "reverbMix": 0.3
+ }
+}
