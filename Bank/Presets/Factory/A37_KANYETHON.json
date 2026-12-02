@@ -1,0 +1,23 @@
+{
+ "name": "KANYETHON",
+ "bank": "A",
+ "slot": "37",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_Kanyethon_C2"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "playMode": "Mono",
+  "glide": 30,
+  "aRelease": 120,
+  "mMode": "ROM",
+  "mAmount": 0.3,
+  "reverbMix": 0.0,
+  "master": 3.0
+ }
+}

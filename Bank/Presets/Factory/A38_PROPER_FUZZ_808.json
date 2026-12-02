@@ -1,0 +1,23 @@
+{
+ "name": "PROPER FUZZ 808",
+ "bank": "A",
+ "slot": "38",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_ProperFuzz_C2"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "playMode": "Legato",
+  "glide": 55,
+  "aRelease": 120,
+  "drive": 0.3,
+  "mMode": "Off",
+  "reverbMix": 0.0,
+  "master": 3.0
+ }
+}

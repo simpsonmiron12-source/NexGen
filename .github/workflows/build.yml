@@ -1,0 +1,243 @@
+# NexGen cloud build: macOS universal (Apple Silicon + Intel: VST3 + AU + app + .pkg), Windows (VST3 + app + Setup.exe), Linux (VST3).
+# The sound bank comes from this repo's "bank" release (NexGen.ngbank, uploaded by the NexGen Builder) and is put
+# inside every plugin. "flavor" picks DEV (unlocked) or RELEASE (licensed).
+name: build
+
+# Started from the NexGen Builder ("Send to cloud", "BUILD EVERYTHING") - not on every push,
+# because each build compiles the whole sound bank.
+on:
+  workflow_dispatch:
+    inputs:
+      flavor:
+        description: "dev = unlocked developer build, release = 30-day trial + OCR Audio license"
+        required: false
+        default: release
+        type: choice
+        options: [ release, dev ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    env:
+      DEVFLAG: ${{ (github.event.inputs.flavor == 'dev') && 'ON' || 'OFF' }}
+      MAC_SIGN: ${{ secrets.MACOS_CERT_P12 != '' }}
+      MAC_NOTARIZE: ${{ secrets.APPLE_ID != '' }}
+      WIN_SIGN: ${{ secrets.WIN_CERT_PFX != '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-14
+          - name: Windows
+            os: windows-latest
+          - name: Linux
+            os: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the sound bank (release "bank")
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p bank
+          if gh release download bank --repo "${{ github.repository }}" --pattern NexGen.ngbank --dir bank --clobber; then
+            ls -l bank/NexGen.ngbank
+          else
+            echo "::error::No sound bank found. In the NexGen Builder: MAC > 1. Connect GitHub (it uploads your bank), then build again."
+            exit 1
+          fi
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libjack-jackd2-dev libx11-dev libxcomposite-dev \
+            libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev \
+            libfreetype-dev libfontconfig1-dev libgl1-mesa-dev libcurl4-openssl-dev \
+            libwebkit2gtk-4.1-dev libgtk-3-dev xvfb
+
+      - name: "Configure (macOS universal - Apple Silicon + Intel)"
+        if: runner.os == 'macOS'
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13 -DNEXGEN_DEVELOPER_BUILD=$DEVFLAG -DNEXGEN_PREBUILT_BANK="$PWD/bank/NexGen.ngbank"
+
+      - name: Configure (Windows)
+        if: runner.os == 'Windows'
+        run: cmake -S . -B build -A x64 -DNEXGEN_DEVELOPER_BUILD=${{ env.DEVFLAG }} "-DNEXGEN_PREBUILT_BANK=${{ github.workspace }}/bank/NexGen.ngbank"
+
+      - name: Configure (Linux)
+        if: runner.os == 'Linux'
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DNEXGEN_DEVELOPER_BUILD=$DEVFLAG -DNEXGEN_PREBUILT_BANK="$PWD/bank/NexGen.ngbank"
+
+      - name: Build
+        run: cmake --build build --config Release --parallel 4
+
+      - name: "Check: every Mac binary runs on Apple Silicon AND Intel"
+        if: runner.os == 'macOS'
+        run: |
+          ART=build/NexGen_artefacts/Release
+          for bin in "$ART/VST3/NexGen.vst3/Contents/MacOS/NexGen" "$ART/AU/NexGen.component/Contents/MacOS/NexGen" "$ART/Standalone/NexGen.app/Contents/MacOS/NexGen"; do
+            archs=$(lipo -archs "$bin")
+            echo "$bin: $archs"
+            case "$archs" in *arm64*x86_64*|*x86_64*arm64*) ;; *) echo "::error::$bin is not universal ($archs)"; exit 1 ;; esac
+          done
+          for f in "$ART"/VST3/NexGen.vst3/Contents/Resources/NexGen.ngbank "$ART"/AU/NexGen.component/Contents/Resources/NexGen.ngbank; do
+            test -f "$f" || { echo "::error::sound bank missing: $f"; exit 1; }
+          done
+
+      # ---------------- macOS: sign (ad-hoc), validate AU, package ----------------
+      - name: Package macOS
+        if: runner.os == 'macOS'
+        env:
+          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          MACOS_DEV_ID_APP: ${{ secrets.MACOS_DEV_ID_APP }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          ART=build/NexGen_artefacts/Release
+          OUT=NexGen-macOS
+          mkdir -p $OUT
+          cp -R "$ART/VST3/NexGen.vst3" "$ART/AU/NexGen.component" "$ART/Standalone/NexGen.app" $OUT/
+          if [ "$MAC_SIGN" = "true" ]; then
+            tools/ci/mac-sign.sh $OUT
+          else
+            echo "No Apple certificate secrets - ad-hoc signing (users right-click > Open)"
+            for b in $OUT/NexGen.vst3 $OUT/NexGen.component $OUT/NexGen.app; do codesign --force --deep --sign - "$b"; done
+          fi
+          cp tools/install-mac.command $OUT/
+          chmod +x $OUT/install-mac.command
+          cp "installer/HOW TO INSTALL - Mac.txt" $OUT/
+          ditto -c -k --sequesterRsrc --keepParent $OUT NexGen-macOS.zip
+
+      - name: macOS installer (.pkg)
+        if: runner.os == 'macOS'
+        env:
+          MAC_INSTALLER_IDENTITY: ${{ secrets.MACOS_DEV_ID_INSTALLER }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          chmod +x installer/mac/build-pkg.sh installer/mac/scripts/postinstall
+          installer/mac/build-pkg.sh NexGen-macOS dist/Installers
+          cp "installer/HOW TO INSTALL - Mac.txt" dist/Installers/
+          if [ "$MAC_SIGN" = "true" ] && [ "$MAC_NOTARIZE" = "true" ]; then
+            PKG=$(ls dist/Installers/*.pkg)
+            xcrun notarytool submit "$PKG" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
+            xcrun stapler staple "$PKG"
+          fi
+
+      - name: Validate Audio Unit (auval)
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R NexGen-macOS/NexGen.component ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          auval -a | grep -i nexgen || true
+          auval -v aumu Nxg1 Ocra
+
+      # ---------------- Windows / Linux packaging ----------------
+      - name: Package Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          WIN_CERT_PFX: ${{ secrets.WIN_CERT_PFX }}
+          WIN_CERT_PASSWORD: ${{ secrets.WIN_CERT_PASSWORD }}
+        run: |
+          $art = "build/NexGen_artefacts/Release"
+          New-Item -ItemType Directory -Force -Path pkg | Out-Null
+          Copy-Item -Recurse "$art/VST3/NexGen.vst3" pkg/
+          Copy-Item "$art/Standalone/NexGen.exe" pkg/
+          Copy-Item "installer/HOW TO INSTALL - Windows.txt" pkg/
+          if (Test-Path "$art/Standalone/NexGen.ngbank") { Copy-Item "$art/Standalone/NexGen.ngbank" pkg/ }
+          if ($env:WIN_SIGN -eq "true") {
+            $signtool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1).FullName
+            [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\cert.pfx", [Convert]::FromBase64String($env:WIN_CERT_PFX))
+            $targets = @("pkg\NexGen.exe") + (Get-ChildItem pkg\NexGen.vst3 -Recurse -Include *.vst3 -File | ForEach-Object FullName)
+            foreach ($t in $targets) {
+              & $signtool sign /f "$env:RUNNER_TEMP\cert.pfx" /p "$env:WIN_CERT_PASSWORD" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $t
+              if ($LASTEXITCODE -ne 0) { exit 1 }
+            }
+          } else { Write-Host "No Windows certificate secrets - unsigned build (SmartScreen will warn)" }
+          Compress-Archive -Path pkg/* -DestinationPath NexGen-Windows.zip
+
+      - name: Windows installer (Inno Setup)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          WIN_CERT_PASSWORD: ${{ secrets.WIN_CERT_PASSWORD }}
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          $version = (Select-String -Path CMakeLists.txt -Pattern 'project\(NexGen VERSION ([0-9.]+)').Matches[0].Groups[1].Value
+          New-Item -ItemType Directory -Force -Path dist/Installers | Out-Null
+          & $iscc /Q "/DAppVersion=$version" "/DSourceDir=$PWD\pkg" "/DOutputDir=$PWD\dist\Installers" installer\windows\NexGen.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Copy-Item "installer/HOW TO INSTALL - Windows.txt" dist/Installers/
+          if ($env:WIN_SIGN -eq "true") {
+            $signtool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1).FullName
+            $setup = (Get-ChildItem dist\Installers\*.exe | Select-Object -First 1).FullName
+            & $signtool sign /f "$env:RUNNER_TEMP\cert.pfx" /p "$env:WIN_CERT_PASSWORD" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $setup
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+
+      - name: Package Linux
+        if: runner.os == 'Linux'
+        run: |
+          ART=build/NexGen_artefacts/Release
+          mkdir -p NexGen-Linux && cp -R "$ART/VST3/NexGen.vst3" "$ART/Standalone/NexGen" NexGen-Linux/ && (cp "$ART/Standalone/NexGen.ngbank" NexGen-Linux/ || true)
+          zip -r NexGen-Linux.zip NexGen-Linux
+
+      # ---------------- pluginval: the same stress test plugin companies use ----------------
+      - name: pluginval (macOS)
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        run: |
+          curl -sSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
+          unzip -q pluginval.zip
+          ./pluginval.app/Contents/MacOS/pluginval --strictness-level 5 --skip-gui-tests --validate-in-process --validate NexGen-macOS/NexGen.vst3
+
+      - name: pluginval (Windows)
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pluginval.zip
+          Expand-Archive pluginval.zip -DestinationPath pv
+          ./pv/pluginval.exe --strictness-level 5 --skip-gui-tests --validate-in-process --validate pkg/NexGen.vst3
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: pluginval (Linux)
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          curl -sSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Linux.zip
+          unzip -q pluginval.zip
+          xvfb-run -a ./pluginval --strictness-level 5 --skip-gui-tests --validate-in-process --validate NexGen-Linux/NexGen.vst3
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: NexGen-${{ matrix.name }}
+          path: NexGen-${{ matrix.name }}.zip
+          retention-days: 30
+
+      - name: Upload installer
+        if: runner.os != 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: NexGen-Installer-${{ matrix.name }}
+          path: dist/Installers/*
+          retention-days: 30

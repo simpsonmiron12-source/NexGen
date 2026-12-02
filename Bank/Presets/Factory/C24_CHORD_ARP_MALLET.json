@@ -1,0 +1,27 @@
+{
+ "name": "CHORD ARP MALLET",
+ "bank": "C",
+ "slot": "24",
+ "category": "Mallets",
+ "layers": [
+  {
+   "sound": "MALLET_MemoryMan_C4",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "arpOn": true,
+  "arpMode": "Chord",
+  "arpRate": "1/8",
+  "arpOct": 2,
+  "arpGate": 0.35,
+  "arpSwing": 0.18,
+  "chordType": "Min 11",
+  "delayMix": 0.25,
+  "reverbMix": 0.3,
+  "master": -8
+ }
+}

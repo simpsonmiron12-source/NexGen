@@ -1,0 +1,29 @@
+{
+ "name": "HAUNTED BELL",
+ "bank": "A",
+ "slot": "11",
+ "category": "Bells",
+ "layers": [
+  {
+   "sound": "BELL_Lucky_C4"
+  },
+  {
+   "sound": "AMB_Dark_C4"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.35,
+  "bAttack": 600,
+  "aRelease": 1200,
+  "bRelease": 2000,
+  "mMode": "ROM",
+  "mAmount": 0.6,
+  "fCutoff": 7000,
+  "darkness": 0.25,
+  "reverbMix": 0.35,
+  "reverbSize": 0.75,
+  "delayMix": 0.15,
+  "delayTime": "1/8 D"
+ }
+}

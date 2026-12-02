@@ -1,0 +1,22 @@
+{
+ "name": "RENAISSANCE PLUCK",
+ "bank": "A",
+ "slot": "23",
+ "category": "Guitars",
+ "layers": [
+  {
+   "sound": "GTR_Renaissance_C4"
+  },
+  {
+   "sound": "PLUCK_Celestial_C6"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.3,
+  "mMode": "ROM",
+  "mAmount": 0.4,
+  "delayMix": 0.2,
+  "delayTime": "1/8 D"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "name": "DRILL BELL ARP",
+ "bank": "C",
+ "slot": "11",
+ "category": "Arps",
+ "layers": [
+  {
+   "sound": "BELL_Shawty_C5",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "arpOn": true,
+  "arpMode": "Up/Down",
+  "arpRate": "1/16 T",
+  "arpOct": 2,
+  "arpGate": 0.45,
+  "chordType": "Min 7",
+  "mMode": "Cold",
+  "mAmount": 0.5,
+  "reverbMix": 0.3,
+  "delayMix": 0.2,
+  "delayTime": "1/8 D",
+  "aRelease": 300,
+  "master": -7
+ }
+}

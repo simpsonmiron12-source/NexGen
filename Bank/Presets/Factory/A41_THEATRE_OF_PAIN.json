@@ -1,0 +1,22 @@
+{
+ "name": "THEATRE OF PAIN",
+ "bank": "A",
+ "slot": "41",
+ "category": "Organs",
+ "layers": [
+  {
+   "sound": "ORGAN_Theatre_C3"
+  },
+  {
+   "sound": "STR_Clouds_C4"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.45,
+  "bAttack": 500,
+  "darkness": 0.3,
+  "reverbMix": 0.5,
+  "reverbSize": 0.85
+ }
+}

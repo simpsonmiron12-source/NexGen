@@ -1,0 +1,26 @@
+{
+ "name": "DRIVEN 808 LP24",
+ "bank": "C",
+ "slot": "33",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_ProperFuzz_C2",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "playMode": "Legato",
+  "glide": 110,
+  "fType": "LP 24",
+  "fCutoff": 900,
+  "fReso": 0.3,
+  "fDrive": 0.6,
+  "fEnvAmt": 0.35,
+  "fDecay": 250,
+  "master": 1
+ }
+}

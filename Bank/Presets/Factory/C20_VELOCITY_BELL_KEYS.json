@@ -1,0 +1,24 @@
+{
+ "name": "VELOCITY BELL/KEYS",
+ "bank": "C",
+ "slot": "20",
+ "category": "Bells",
+ "layers": [
+  {
+   "sound": "KEYS_Easy_C4",
+   "keytrack": true
+  },
+  {
+   "sound": "BELL_Mira_C4"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "layerMode": "Vel Split",
+  "splitVel": 95,
+  "reverbMix": 0.25,
+  "aRelease": 700,
+  "bRelease": 900,
+  "master": -5
+ }
+}

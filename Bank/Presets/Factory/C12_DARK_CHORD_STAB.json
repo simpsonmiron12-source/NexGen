@@ -1,0 +1,28 @@
+{
+ "name": "DARK CHORD STAB",
+ "bank": "C",
+ "slot": "12",
+ "category": "Keys",
+ "layers": [
+  {
+   "sound": "KEYS_ItFollows_C4",
+   "keytrack": true
+  },
+  {
+   "sound": "PAD_Mekanix_C3"
+  }
+ ],
+ "params": {
+  "chordType": "Min 9",
+  "chordVoice": "Drop 2",
+  "bOn": true,
+  "bLevel": 0.3,
+  "aRelease": 500,
+  "fCutoff": 4500,
+  "darkness": 0.35,
+  "reverbMix": 0.35,
+  "mMode": "ROM",
+  "mAmount": 0.5,
+  "master": -7
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "name": "AUNTIE'S RECORDS",
+ "bank": "A",
+ "slot": "26",
+ "category": "Keys",
+ "layers": [
+  {
+   "sound": "KEYS_AuntiesRecordShop_C4"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mMode": "Dust",
+  "mAmount": 0.8,
+  "crate": 0.7,
+  "fCutoff": 6000
+ }
+}

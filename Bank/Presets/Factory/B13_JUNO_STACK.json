@@ -1,0 +1,25 @@
+{
+ "name": "JUNO STACK",
+ "bank": "B",
+ "slot": "13",
+ "category": "Pads",
+ "layers": [
+  {
+   "sound": "PAD_JustAJuno_C4"
+  },
+  {
+   "sound": "PAD_Esther_C5"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.4,
+  "aAttack": 300,
+  "bAttack": 600,
+  "aRelease": 1500,
+  "bRelease": 2000,
+  "mMode": "ROM",
+  "chorusMix": 0.4,
+  "reverbMix": 0.35
+ }
+}

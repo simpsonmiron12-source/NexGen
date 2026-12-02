@@ -1,0 +1,22 @@
+{
+ "name": "NIGHTMARE PIANO",
+ "bank": "A",
+ "slot": "15",
+ "category": "Keys",
+ "layers": [
+  {
+   "sound": "KEYS_Nightmare_C3"
+  },
+  {
+   "sound": "STR_Cellowwww_C3"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.3,
+  "bAttack": 400,
+  "darkness": 0.45,
+  "reverbMix": 0.4,
+  "reverbSize": 0.8
+ }
+}

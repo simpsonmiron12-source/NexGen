@@ -1,0 +1,26 @@
+{
+ "name": "GLITCH START BELLS",
+ "bank": "C",
+ "slot": "36",
+ "category": "Bells",
+ "layers": [
+  {
+   "sound": "BELL_Stories_C4",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mod1Src": "Random",
+  "mod1Dst": "Start",
+  "mod1Amt": 0.5,
+  "mod2Src": "Step Seq",
+  "mod2Dst": "Pan",
+  "mod2Amt": 0.8,
+  "seqRate": "1/8",
+  "reverbMix": 0.3,
+  "master": -4
+ }
+}

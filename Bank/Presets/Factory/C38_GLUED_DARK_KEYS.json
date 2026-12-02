@@ -1,0 +1,27 @@
+{
+ "name": "GLUED DARK KEYS",
+ "bank": "C",
+ "slot": "38",
+ "category": "Keys",
+ "layers": [
+  {
+   "sound": "KEYS_Heartless_C4",
+   "keytrack": true
+  },
+  {
+   "sound": "PAD_MissingPieces_C4"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.3,
+  "eqLow": 3,
+  "eqMid": -3,
+  "eqHigh": -2,
+  "comp": 0.6,
+  "darkness": 0.3,
+  "reverbMix": 0.3,
+  "aRelease": 900,
+  "master": -5
+ }
+}

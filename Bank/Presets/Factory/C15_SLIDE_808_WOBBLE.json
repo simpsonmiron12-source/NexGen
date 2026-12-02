@@ -1,0 +1,29 @@
+{
+ "name": "SLIDE 808 WOBBLE",
+ "bank": "C",
+ "slot": "15",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_FatSlider_C2",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "playMode": "Legato",
+  "glide": 200,
+  "mod1Src": "LFO 1",
+  "mod1Dst": "Cutoff",
+  "mod1Amt": 0.45,
+  "lfo1Sync": true,
+  "lfo1Div": "1/8",
+  "lfo1Shape": "Triangle",
+  "fCutoff": 1400,
+  "fReso": 0.35,
+  "drive": 0.35,
+  "master": -4
+ }
+}

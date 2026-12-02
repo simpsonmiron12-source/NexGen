@@ -1,0 +1,21 @@
+{
+ "name": "SHALLOW VIOLIN",
+ "bank": "A",
+ "slot": "44",
+ "category": "Strings",
+ "layers": [
+  {
+   "sound": "STR_ShallowViolin_C6"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mMode": "Cold",
+  "mAmount": 0.6,
+  "delayMix": 0.25,
+  "delayTime": "1/4 D",
+  "reverbMix": 0.3
+ }
+}

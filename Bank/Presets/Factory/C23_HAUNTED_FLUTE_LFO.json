@@ -1,0 +1,29 @@
+{
+ "name": "HAUNTED FLUTE LFO",
+ "bank": "C",
+ "slot": "23",
+ "category": "Flutes",
+ "layers": [
+  {
+   "sound": "FLUTE_Creepy_C4",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mod1Src": "LFO 1",
+  "mod1Dst": "Pitch",
+  "mod1Amt": 0.03,
+  "lfo1Rate": 5.5,
+  "lfo1Fade": 900,
+  "mod2Src": "Mod Wheel",
+  "mod2Dst": "Cutoff",
+  "mod2Amt": -0.5,
+  "reverbMix": 0.4,
+  "darkness": 0.25,
+  "aRelease": 800,
+  "master": -5
+ }
+}

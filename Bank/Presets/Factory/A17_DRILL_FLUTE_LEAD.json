@@ -1,0 +1,22 @@
+{
+ "name": "DRILL FLUTE LEAD",
+ "bank": "A",
+ "slot": "17",
+ "category": "Flutes",
+ "layers": [
+  {
+   "sound": "FLUTE_BadTingFromMars_C5"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "playMode": "Legato",
+  "glide": 70,
+  "mMode": "Cold",
+  "mAmount": 0.7,
+  "reverbMix": 0.25,
+  "delayMix": 0.18
+ }
+}

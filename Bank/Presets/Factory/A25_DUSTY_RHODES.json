@@ -1,0 +1,21 @@
+{
+ "name": "DUSTY RHODES",
+ "bank": "A",
+ "slot": "25",
+ "category": "Keys",
+ "layers": [
+  {
+   "sound": "KEYS_ElectricTape_C4"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mMode": "Dust",
+  "mAmount": 0.7,
+  "crate": 0.55,
+  "chorusMix": 0.2,
+  "reverbMix": 0.15
+ }
+}

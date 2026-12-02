@@ -1,0 +1,20 @@
+{
+ "name": "SLIME KEYS",
+ "bank": "A",
+ "slot": "14",
+ "category": "Keys",
+ "layers": [
+  {
+   "sound": "KEYS_Slime_C4"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mMode": "ROM",
+  "mAmount": 0.5,
+  "chorusMix": 0.3,
+  "reverbMix": 0.2
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "name": "NYLON SHIFT",
+ "bank": "A",
+ "slot": "24",
+ "category": "Guitars",
+ "layers": [
+  {
+   "sound": "GTR_RoomNylonShift_C4"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mMode": "Cold",
+  "mAmount": 0.5,
+  "reverbMix": 0.25
+ }
+}

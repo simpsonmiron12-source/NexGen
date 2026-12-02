@@ -1,0 +1,24 @@
+{
+ "name": "CRUSHED BRASS",
+ "bank": "C",
+ "slot": "25",
+ "category": "Brass",
+ "layers": [
+  {
+   "sound": "BRASS_Moose_C4",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "crush": 0.45,
+  "drive": 0.35,
+  "fCutoff": 5000,
+  "mMode": "Dust",
+  "mAmount": 0.7,
+  "aRelease": 350,
+  "master": -6
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "name": "NOTCH SWEEP ORGAN",
+ "bank": "C",
+ "slot": "37",
+ "category": "Organs",
+ "layers": [
+  {
+   "sound": "ORGAN_Theatre_C3",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "fType": "Notch",
+  "fCutoff": 800,
+  "fReso": 0.4,
+  "mod1Src": "LFO 1",
+  "mod1Dst": "Cutoff",
+  "mod1Amt": 0.6,
+  "lfo1Rate": 0.25,
+  "aLoop": true,
+  "aRelease": 900,
+  "chorusMix": 0.3,
+  "master": -5
+ }
+}

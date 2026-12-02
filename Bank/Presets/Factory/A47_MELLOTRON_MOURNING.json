@@ -1,0 +1,20 @@
+{
+ "name": "MELLOTRON MOURNING",
+ "bank": "A",
+ "slot": "47",
+ "category": "Brass",
+ "layers": [
+  {
+   "sound": "BRASS_MellotronTpt_C4"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mMode": "ROM",
+  "mAmount": 0.6,
+  "crate": 0.3,
+  "reverbMix": 0.3
+ }
+}

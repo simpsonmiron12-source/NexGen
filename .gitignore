@@ -1,0 +1,26 @@
+build/
+dist/
+build-logs/
+*.log
+.DS_Store
+.vs/
+.vscode/
+.idea/
+
+# OCR Audio licence signing key - NEVER commit this
+license-server/data/
+**/signing_key.json
+__pycache__/
+*BACKUP*.json
+
+# NexGen build output
+build-dev/
+build-release/
+build-mac*/
+build-test/
+JUCE/
+*.ngbank
+# Your sound banks stay on your PC. The cloud build gets the compiled bank (NexGen.ngbank) from the
+# repo's "bank" release, which the builder uploads - git never carries 500 MB of WAVs.
+BankSource/
+.git-old-*/

@@ -1,0 +1,24 @@
+{
+ "name": "OPIATE MUSIC BOX",
+ "bank": "A",
+ "slot": "12",
+ "category": "Bells",
+ "layers": [
+  {
+   "sound": "BELL_Toy_C5"
+  },
+  {
+   "sound": "AMB_Opiate_C3"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.3,
+  "bAttack": 900,
+  "bRelease": 2500,
+  "mMode": "Dust",
+  "mAmount": 0.5,
+  "crate": 0.35,
+  "reverbMix": 0.3
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "name": "808 CLEAN SLIDE",
+ "bank": "A",
+ "slot": "31",
+ "category": "Bass",
+ "layers": [
+  {
+   "sound": "BASS_DirtyButClean_C2"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "playMode": "Legato",
+  "glide": 90,
+  "aRelease": 120,
+  "mMode": "Off",
+  "reverbMix": 0.0,
+  "velSens": 0.2,
+  "master": 3.0
+ }
+}

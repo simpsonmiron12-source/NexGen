@@ -1,0 +1,24 @@
+{
+ "name": "WHAT'S LOST",
+ "bank": "B",
+ "slot": "14",
+ "category": "Pads",
+ "layers": [
+  {
+   "sound": "PAD_WhatsLostIs2Lost_C4"
+  },
+  {
+   "sound": "AMB_Peace_C4"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.35,
+  "aAttack": 400,
+  "bAttack": 1200,
+  "aRelease": 2000,
+  "bRelease": 3000,
+  "mMode": "Cold",
+  "reverbMix": 0.5
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "name": "SO TAPED",
+ "bank": "B",
+ "slot": "12",
+ "category": "Mallets",
+ "layers": [
+  {
+   "sound": "MALLET_SoTaped_C6"
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "mMode": "Dust",
+  "mAmount": 0.5,
+  "crate": 0.4,
+  "reverbMix": 0.2
+ }
+}

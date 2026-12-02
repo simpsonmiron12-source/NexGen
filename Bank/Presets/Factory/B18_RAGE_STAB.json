@@ -1,0 +1,21 @@
+{
+ "name": "RAGE STAB",
+ "bank": "B",
+ "slot": "18",
+ "category": "Brass Accents",
+ "layers": [
+  {
+   "sound": "BRASSFX_StabRage",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "aRelease": 200,
+  "drive": 0.25,
+  "reverbMix": 0.25,
+  "velSens": 0.3
+ }
+}

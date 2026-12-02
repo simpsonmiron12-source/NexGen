@@ -1,0 +1,24 @@
+{
+ "name": "TRANCE GATE STRINGS",
+ "bank": "C",
+ "slot": "18",
+ "category": "Strings",
+ "layers": [
+  {
+   "sound": "STR_Clouds_C4",
+   "keytrack": true
+  },
+  {
+   "sound": ""
+  }
+ ],
+ "params": {
+  "aLoop": true,
+  "gateDepth": 0.9,
+  "gatePat": "Trance",
+  "gateRate": "1/16",
+  "aRelease": 600,
+  "reverbMix": 0.3,
+  "width": 1.4
+ }
+}

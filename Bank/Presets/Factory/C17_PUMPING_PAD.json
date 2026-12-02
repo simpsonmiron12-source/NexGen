@@ -1,0 +1,27 @@
+{
+ "name": "PUMPING PAD",
+ "bank": "C",
+ "slot": "17",
+ "category": "Pads",
+ "layers": [
+  {
+   "sound": "PAD_JustAJuno_C4",
+   "keytrack": true
+  },
+  {
+   "sound": "AMB_Fallen_C3"
+  }
+ ],
+ "params": {
+  "bOn": true,
+  "bLevel": 0.4,
+  "pumpDepth": 0.75,
+  "pumpRate": "1/4",
+  "aAttack": 300,
+  "aRelease": 1500,
+  "bRelease": 2000,
+  "width": 1.5,
+  "reverbMix": 0.35,
+  "master": -8
+ }
+}

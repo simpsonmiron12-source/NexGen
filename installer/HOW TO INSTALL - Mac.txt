@@ -1,0 +1,64 @@
+NexGen by OCR Audio - installing on a Mac
+==========================================
+
+NexGen runs natively on every Mac:
+  * Apple Silicon (M1, M2, M3, M4 ...)   - native, no Rosetta needed
+  * Intel Macs                           - macOS 10.13 High Sierra or newer
+One download covers both (it's a "universal" build).
+
+What you get
+------------
+  * NexGen.vst3       - VST3 plugin for Ableton Live, FL Studio, Cubase, Studio One, Reaper, Bitwig ...
+  * NexGen.component  - Audio Unit for Logic Pro and GarageBand
+  * NexGen.app        - the standalone app (no DAW needed)
+The full sound bank is built into each one - there is nothing else to download.
+
+
+OPTION A - the installer (recommended)
+--------------------------------------
+1. Double-click  NexGen-x.x.x-macOS.pkg
+2. If macOS says it "can't be opened because it is from an unidentified developer":
+     - click OK / Done
+     - open  System Settings > Privacy & Security
+     - scroll down to the message about NexGen and click  "Open Anyway"
+     - (older macOS: right-click the .pkg > Open > Open)
+3. Click through the installer. "Customize" lets you pick VST3 / Audio Unit / App.
+4. Restart your DAW and let it rescan plugins.
+
+The installer puts everything in the standard places for all users:
+     /Library/Audio/Plug-Ins/VST3/NexGen.vst3
+     /Library/Audio/Plug-Ins/Components/NexGen.component
+     /Applications/NexGen.app
+
+
+OPTION B - without an installer
+-------------------------------
+1. Double-click  NexGen-macOS.zip  to unzip it.
+2. In the NexGen-macOS folder, double-click  install-mac.command
+   (if macOS blocks it: right-click > Open > Open).
+   It copies the plugins to your user's plug-in folders and clears the "downloaded" flag.
+3. Restart your DAW and rescan.
+
+
+Finding NexGen in your DAW
+--------------------------
+  * Logic Pro / GarageBand:  Instrument slot > AU Instruments > OCR Audio > NexGen
+  * Ableton Live:            Plug-ins > VST3 > OCR Audio > NexGen  (Preferences > Plug-ins: turn on "Use VST3 Plug-in System Folders")
+  * FL Studio:               Options > Manage plugins > Find plugins, then add NexGen from the plugin list
+  * Others:                  rescan VST3 plugins, look under "OCR Audio"
+
+
+Activating (release builds)
+---------------------------
+NexGen runs as a 30-day trial. To unlock it, click the license badge at the top right and enter
+your OCRA-XXXX-XXXX-XXXX key. One key unlocks every OCR Audio plugin on your computer - if you
+already activated CompMan, NexGen opens unlocked.
+
+
+Problems?
+---------
+  * Logic doesn't list NexGen:  quit Logic, open Terminal and run:  killall -9 AudioComponentRegistrar
+    then open Logic again (Plug-in Manager > "Reset & Rescan Selection" if needed).
+  * "NexGen is damaged and can't be opened":  open Terminal and run:
+        xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3/NexGen.vst3 /Library/Audio/Plug-Ins/Components/NexGen.component /Applications/NexGen.app
+  * Uninstall: delete the three files listed above (and ~/Library/OCR Audio/NexGen for presets/settings).
